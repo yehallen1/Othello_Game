@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Othello</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <!-- ── TITLE SCREEN ─────────────────────────────────────────── -->
+  <div id="screen-title" class="screen active">
+    <div class="title-inner">
+      <div class="piece-row">
+        <div class="piece black"></div>
+        <div class="piece white"></div>
+        <div class="piece black"></div>
+        <div class="piece white"></div>
+      </div>
+      <h1 class="game-title">Othello</h1>
+      <p class="game-subtitle">You play as Black — try to flip the board.</p>
+      <button class="btn-primary" onclick="UI.showDifficulty()">Start game</button>
+      <p class="hint-text">Click a highlighted dot to place your piece · Corners are key</p>
+    </div>
+  </div>
+
+  <!-- ── DIFFICULTY SCREEN ────────────────────────────────────── -->
+  <div id="screen-diff" class="screen">
+    <div class="diff-inner">
+      <button class="btn-back" onclick="UI.showTitle()">
+        ← Back
+      </button>
+      <h2 class="section-heading">Choose difficulty</h2>
+      <p class="section-sub">The AI uses minimax search — higher depth means stronger play.</p>
+
+      <div class="diff-list">
+        <button class="diff-btn selected" data-depth="2" onclick="UI.selectDiff(this)">
+          <span class="diff-label">Easy</span>
+          <span class="diff-desc">Depth 2 · Makes occasional blunders · Good for learning</span>
+        </button>
+        <button class="diff-btn" data-depth="4" onclick="UI.selectDiff(this)">
+          <span class="diff-label">Medium</span>
+          <span class="diff-desc">Depth 4 · Plays solidly · Prioritises corners</span>
+        </button>
+        <button class="diff-btn" data-depth="6" onclick="UI.selectDiff(this)">
+          <span class="diff-label">Hard</span>
+          <span class="diff-desc">Depth 6 · Thinks ahead · Will punish mistakes</span>
+        </button>
+      </div>
+
+      <button class="btn-primary" onclick="UI.startGame()">Play</button>
+    </div>
+  </div>
+
+  <!-- ── GAME SCREEN ───────────────────────────────────────────── -->
+  <div id="screen-game" class="screen">
+    <div class="game-inner">
+
+      <div class="game-header">
+        <div class="scores">
+          <div class="score-block">
+            <div class="piece black small"></div>
+            <span class="score-label">You</span>
+            <span class="score-num" id="score-b">2</span>
+          </div>
+          <span class="vs-sep">vs</span>
+          <div class="score-block">
+            <div class="piece white small"></div>
+            <span class="score-label">AI</span>
+            <span class="score-num" id="score-w">2</span>
+          </div>
+          <span class="diff-badge" id="diff-badge"></span>
+        </div>
+        <button class="btn-menu" onclick="UI.showTitle()">⌂ Menu</button>
+      </div>
+
+      <div class="status-bar" id="status-bar"></div>
+
+      <div class="board-wrap">
+        <div class="board-coords-top">
+          <span></span>
+          <span>A</span><span>B</span><span>C</span><span>D</span>
+          <span>E</span><span>F</span><span>G</span><span>H</span>
+        </div>
+        <div class="board-body">
+          <div class="board-coords-left" id="board-row-nums">
+            <span>1</span><span>2</span><span>3</span><span>4</span>
+            <span>5</span><span>6</span><span>7</span><span>8</span>
+          </div>
+          <div class="board" id="board"></div>
+        </div>
+      </div>
+
+      <div class="game-over-banner" id="game-over-banner">
+        <span class="game-over-msg" id="game-over-msg"></span>
+        <button class="btn-primary small" onclick="UI.startGame()">Play again</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>
